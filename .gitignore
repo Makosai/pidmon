@@ -1,0 +1,16 @@
+/target/
+/result
+/result-*
+.env
+.env.*
+*.key
+*.pem
+*.age
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-*
+/quarantine/
+.DS_Store
+Thumbs.db
