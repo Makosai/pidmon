@@ -56,8 +56,8 @@ pub enum DaemonResponse {
     },
 }
 
-/// Encodes an IPC message as a 4-byte big-endian length prefix followed by a `postcard` payload.
-pub fn encode_frame<T: Serialize>(msg: &T) -> Result<Vec<u8>, CoreError> {
+/// Encodes an IPC message into a bounded `postcard` payload without a length prefix.
+pub fn encode_payload<T: Serialize>(msg: &T) -> Result<Vec<u8>, CoreError> {
     let payload = postcard::to_stdvec(msg)?;
     if payload.len() > MAX_IPC_FRAME_BYTES {
         return Err(CoreError::FrameTooLarge {
@@ -65,7 +65,12 @@ pub fn encode_frame<T: Serialize>(msg: &T) -> Result<Vec<u8>, CoreError> {
             max: MAX_IPC_FRAME_BYTES,
         });
     }
+    Ok(payload)
+}
 
+/// Encodes an IPC message as a 4-byte big-endian length prefix followed by a `postcard` payload.
+pub fn encode_frame<T: Serialize>(msg: &T) -> Result<Vec<u8>, CoreError> {
+    let payload = encode_payload(msg)?;
     let len_u32 = u32::try_from(payload.len()).map_err(|_| CoreError::FrameTooLarge {
         len: payload.len(),
         max: MAX_IPC_FRAME_BYTES,

@@ -2,6 +2,7 @@
 resolver = "3"
 members = [
     "crates/pidmon-core",
+    "crates/pidmond",
 ]
 
 [workspace.package]
@@ -15,6 +16,21 @@ authors = ["Kristopher Ali", "Pidmon Contributors"]
 [workspace.dependencies]
 pidmon-core = { path = "crates/pidmon-core" }
 
+# Async runtime & framing
+bytes = "1.12.2"
+futures = "0.3.34"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time", "io-util"] }
+tokio-util = { version = "0.7.20", features = ["codec"] }
+
+# CLI & observability
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+# Linux primitives
+nix = { version = "0.32.0", default-features = false, features = ["fs", "user"] }
+
 # Serialization & errors
 postcard = { version = "1.2.0", features = ["use-std"] }
 serde = { version = "1.0.229", features = ["derive"] }
@@ -23,6 +39,7 @@ toml = "1.2.3+spec-1.1.0"
 
 # Testing
 proptest = "1.6"
+tempfile = "3.20"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
