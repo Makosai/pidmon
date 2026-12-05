@@ -1,0 +1,29 @@
+[package]
+name = "pidmon-tui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "pidmon_tui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pidmon-tui"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+crossterm.workspace = true
+futures.workspace = true
+pidmon-client.workspace = true
+pidmon-core.workspace = true
+ratatui.workspace = true
+tokio.workspace = true
